@@ -25,10 +25,27 @@ aging and identity items still apply. This page covers what v2 changes.
 | Neck | Short, with a jaw shadow | A little longer |
 | Limbs | Tapered: thigh → knee → ankle, upper arm → wrist | Same, longer |
 
-**Hair** is built from pointed, slightly curved locks: a back mass, a crown, side
-locks and a fringe. The fringe tips stop above the brows, and the **brows are drawn on
-top of the hair**. The fringe casts a soft shadow onto the forehead, and 2–3 strand
-highlights sit on the lit side.
+**Hair** is hand-shaped for each character in head units (`HAIR` in `golden.js`). Each
+style has a back mass (behind the body), a front shape (crown, fringe clumps and side
+locks) with a smooth silhouette, a few strand lines and three soft highlight streaks
+on the lit side. Fringe clumps curve to a tip and stop around the brows, and the
+**brows are drawn on top of the hair**. The fringe casts a faint shadow onto the
+forehead.
+
+| Style | Who | Shape |
+|---|---|---|
+| `bob` | Mina, 16 | Layered chin-length bob, side-swept fringe, ends curling in, one ahoge |
+| `long` | Mina, 29 | Long straight hair, side part, curtain fringe, front locks over the shoulders |
+| `fluffy` | Jun, 16 | Soft messy crown tufts, fringe to the brows, short sideburns |
+| `neat` | Jun, 29 | Short side-swept cut with lift, ears and sideburns visible |
+
+**Arms and hands:** arms start **behind** the shoulders and hang with a relaxed elbow
+bend. Forearms that cross the body (pockets, hugging books) are redrawn in front. Hands
+are proper relaxed hands with a thumb and finger lines. **Clothes** follow a torso with
+sloped shoulders, a waist and hips: the cardigan has a V-opening, a button, pockets and
+a rib hem; the pleated skirt has a zigzag hem; the hoodie has hood folds, a zip edge,
+drawstrings and pockets; the trench has lapels, buttons and a belt; the office shirt has
+collar points, a placket, rolled sleeves and a belt.
 
 **Line:** every part is outlined in a darker, warmer version of its own fill (about
 62% toward `#2A1426`), 2.2px at scale 1. Facial features use `#2A1426`. There are
