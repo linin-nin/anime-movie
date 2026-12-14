@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHAPTERS — Animation Style Sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#2A2333; --paper:#F7F3EC; --card:#FFFDF9; --muted:#7B7087; --line:#E6DED2; --hs:#FFB98F; --ad:#7C86B8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Nunito","Segoe UI",system-ui,sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:48px 32px 80px; }
+  h1 { font-size:56px; letter-spacing:.04em; margin:0; line-height:1; }
+  h2 { font-size:26px; margin:56px 0 6px; }
+  h2 small { font-size:14px; color:var(--muted); font-weight:600; letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:4px; }
+  p.lead { font-size:19px; max-width:760px; color:#4A4155; }
+  .note { color:var(--muted); font-size:14px; max-width:860px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  .rules { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:24px; }
+  .rules .card b { display:block; font-size:15px; margin-bottom:4px; }
+  .rules .card { font-size:14px; color:#4A4155; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .lineup svg { width:100%; height:auto; display:block; }
+  .tag { display:inline-block; padding:2px 10px; border-radius:99px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .tag.hs { background:#FFE3D1; color:#A2512A; } .tag.ad { background:#E1E4F4; color:#3E4787; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .exprs { display:grid; grid-template-columns:repeat(8,1fr); gap:8px; }
+  .exprs figure, .poses figure { margin:0; text-align:center; font-size:13px; color:var(--muted); font-weight:700; }
+  .exprs svg, .poses svg { width:100%; height:auto; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+  .poses { display:grid; grid-template-columns:repeat(9,1fr); gap:8px; }
+  .sets svg { width:100%; height:auto; border-radius:12px; display:block; }
+  .sets figure { margin:0; } .sets figcaption { font-size:13px; color:var(--muted); font-weight:700; margin-top:6px; }
+  .frames { display:grid; grid-template-columns: 2.3fr 1fr; gap:16px; align-items:start; }
+  .frames svg { width:100%; height:auto; border-radius:12px; display:block; }
+  .swatches { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .sw { width:64px; font-size:10px; color:var(--muted); text-align:center; }
+  .sw i { display:block; height:44px; border-radius:10px; border:1px solid rgba(0,0,0,.06); margin-bottom:3px; }
+  .keep li { margin:2px 0; }
+  .transition { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .transition svg { width:100%; height:auto; border-radius:12px; display:block; }
+  .transition figcaption { font-size:13px; color:var(--muted); font-weight:700; margin-top:6px; }
+  .transition figure { margin:0; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag hs">Style bible v1</span>
+  <h1>CHAPTERS</h1>
+  <p class="lead">An original flat 2D style for animated life stories in two chapters: <b>high school</b> and <b>adulthood</b>. Full-body characters do the storytelling, and the sets stay quiet behind them.</p>
+
+  <div class="rules">
+    <div class="card"><b>1 · Body first</b>Always readable head-to-toe. Teens are 5.5 heads tall, adults 6.5.</div>
+    <div class="card"><b>2 · One ink</b>Characters get a 3.5px plum-black outline. Sets get <i>no</i> outlines.</div>
+    <div class="card"><b>3 · Quiet sets</b>Sets use flat fills with low–mid saturation and at most 8 shapes that say "where".</div>
+    <div class="card"><b>4 · Face + pose</b>Every beat is acted by brows, eyes, mouth and arms, never by props alone.</div>
+    <div class="card"><b>5 · Keep the token</b>Each character carries one identity colour and object across both chapters.</div>
+  </div>
+
+  <h2><small>01 · Cast lineup</small>Same people, two chapters</h2>
+  <p class="note">Grid lines = one head. The teens are rounder (eyes 11px tall, big blush, head 1:1). The adults get a longer neck, a narrower oval head, smaller eyes, a lighter blush and tailored clothes. Their hair colour, skin, eye shape and identity token all stay the same.</p>
+  <div class="card lineup" id="lineup"></div>
+
+  <h2><small>02 · What changes, what stays</small>Aging rules</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag hs">Mina</span>
+      <ul class="keep">
+        <li><b>Stays:</b> dark plum hair, light skin, round eyes, <b style="color:#C79A0E">yellow star clip</b></li>
+        <li><b>Changes:</b> bob → long hair · uniform → coral blouse + pencil skirt · posture grows taller and calmer</li>
+      </ul></div>
+    <div class="card"><span class="tag ad">Jun</span>
+      <ul class="keep">
+        <li><b>Stays:</b> near-black hair, medium skin, wide shoulders, <b style="color:#2D8A96">teal wrist accent</b></li>
+        <li><b>Changes:</b> spiky hair → tidy side part · wristband → watch · school tie → open collar blazer</li>
+      </ul></div>
+  </div>
+
+  <h2><small>03 · Silhouette test</small>Recognisable in solid black</h2>
+  <p class="note">If you can't tell who it is and what they feel from the silhouette, the pose isn't done yet. Keep arms off the torso and let the hair shapes differ.</p>
+  <div class="card lineup" id="silhouettes"></div>
+
+  <h2><small>04 · Expression sheet</small>Eight core faces</h2>
+  <p class="note">Each face is built from the same parts: two eyes, two brows, a mouth, blush and an optional tear or sweat drop. Brow angle carries most of the emotion. Adults use the same faces with smaller eyes and less blush.</p>
+  <div class="exprs" id="exprTeen"></div>
+  <div class="exprs" id="exprAdult" style="margin-top:8px"></div>
+
+  <h2><small>05 · Pose library</small>Body language first</h2>
+  <p class="note">The poses are built from front-facing bodies, elbow and knee bends, head tilt and head turn (the face slides sideways for a ¾ look). Animate by tweening between poses: arms ease, the head leads by 2 frames, and the body settles 3 frames late.</p>
+  <div class="poses" id="poses"></div>
+
+  <h2><small>06 · Sets</small>Simple backgrounds, two moods</h2>
+  <p class="note">Teen sets are warm and bright (cream, peach, sky) with soft daylight beams. Adult sets are cooler and dimmer (slate, mist, night) with warm lamp pools as emotional "islands". There are no outlines, no textures and no small clutter.</p>
+  <div class="row" style="justify-content:space-between;margin:6px 0 10px">
+    <div><span class="tag hs">High school palette</span><div class="swatches" id="swHS"></div></div>
+    <div><span class="tag ad">Adult palette</span><div class="swatches" id="swAD"></div></div>
+  </div>
+  <div class="grid3 sets" id="sets"></div>
+
+  <h2><small>07 · Framing</small>One set, two formats</h2>
+  <p class="note">Every set is drawn at 1920×1080. A 9:16 Short is a centre crop of the same set, re-staged so the characters stand closer together. In 16:9 a character's full body takes 60–70% of the frame height, and in 9:16 about 55%. Keep the platform UI zones (shaded) free of faces.</p>
+  <div class="frames" id="frames"></div>
+
+  <h2><small>08 · Chapter transition</small>Pose-match dissolve</h2>
+  <p class="note">To jump from high school to adulthood, hold the same pose and screen position. The teen fades to a ghost, the adult resolves on the same spot, and the set's palette slides from warm to cool. The identity token (the star clip) stays sharp all the way through.</p>
+  <div class="transition" id="transition"></div>
+</main>
+
+<script src="chapters.js"></script>
+<script>
+const C = window.Chapters, K = C.CAST;
+const $ = (id) => document.getElementById(id);
+
+// 01 lineup with head grid
+function lineup(silhouette) {
+  const people = [[K.minaTeen,'smile'],[K.junTeen,'smile'],[K.minaAdult,'smile'],[K.junAdult,'smile']];
+  let g = '';
+  for (let i = 0; i <= 7; i++) g += `<line x1="0" x2="1200" y1="${720 - i*100}" y2="${720 - i*100}" stroke="#E6DED2" stroke-width="2"/><text x="8" y="${714 - i*100}" font-size="16" fill="#B3A9BC" font-family="sans-serif">${i}</text>`;
+  g += `<line x1="600" x2="600" y1="20" y2="740" stroke="#E6DED2" stroke-dasharray="8 8" stroke-width="2"/>`;
+  g += `<text x="250" y="770" text-anchor="middle" font-size="20" font-weight="700" fill="#A2512A" font-family="sans-serif">HIGH SCHOOL · 5.5 heads</text>`;
+  g += `<text x="900" y="770" text-anchor="middle" font-size="20" font-weight="700" fill="#3E4787" font-family="sans-serif">ADULT · 6.5 heads</text>`;
+  const xs = [170, 360, 790, 1010];
+  people.forEach(([c, e], i) => {
+    g += `<g transform="translate(${xs[i]} 720)" ${silhouette ? 'style="filter:brightness(0)"' : ''}>${C.figure(c, { pose: silhouette ? ['wave','hips','cheer','phone'][i] : 'idle', expr: silhouette ? undefined : e })}</g>`;
+    if (!silhouette) g += `<text x="${xs[i]}" y="40" text-anchor="middle" font-size="18" font-weight="800" fill="#2A2333" font-family="sans-serif">${c.name}</text>`;
+  });
+  return `<svg viewBox="0 0 1200 790">${g}</svg>`;
+}
+$('lineup').innerHTML = lineup(false);
+$('silhouettes').innerHTML = lineup(true);
+
+// 04 expressions
+const EX = ['neutral','happy','sad','angry','surprised','shy','tired','determined'];
+function exprRow(c) {
+  return EX.map(e => `<figure><svg viewBox="-80 -95 160 175"><g>${C.head(c, { expr: e })}</g></svg><figcaption>${e}</figcaption></figure>`).join('');
+}
+$('exprTeen').innerHTML = exprRow(K.minaTeen);
+$('exprAdult').innerHTML = exprRow(K.junAdult);
+
+// 05 poses
+const PZ = ['idle','wave','cheer','hips','heart','slump','phone','shout','shock'];
+$('poses').innerHTML = PZ.map((p, i) => {
+  const c = [K.minaTeen, K.junTeen, K.minaTeen, K.minaAdult, K.minaTeen, K.junTeen, K.junAdult, K.junTeen, K.minaAdult][i];
+  return `<figure><svg viewBox="-150 -700 300 730">${C.figure(c, { pose: p })}</svg><figcaption>${p}</figcaption></figure>`;
+}).join('');
+
+// 06 palettes + sets
+const sw = (o) => Object.entries(o).map(([k, v]) => `<div class="sw"><i style="background:${v}"></i>${k}<br>${v}</div>`).join('');
+$('swHS').innerHTML = sw(C.PALETTE.highSchool);
+$('swAD').innerHTML = sw(C.PALETTE.adult);
+const setCast = {
+  classroom: [{ c: K.minaTeen, pose: 'wave', x: 820 }, { c: K.junTeen, pose: 'idle', expr: 'smile', x: 1080, look: -0.3 }],
+  corridor:  [{ c: K.junTeen, pose: 'shock', x: 760 }, { c: K.minaTeen, pose: 'cheer', x: 1080 }],
+  rooftop:   [{ c: K.minaTeen, pose: 'heart', x: 820 }, { c: K.junTeen, pose: 'idle', expr: 'shy', x: 1060, look: -0.4 }],
+  office:    [{ c: K.junAdult, pose: 'phone', x: 960, scale: 1.1 }],
+  street:    [{ c: K.minaAdult, pose: 'slump', expr: 'tired', x: 900, scale: 1.1 }],
+  apartment: [{ c: K.minaAdult, pose: 'hips', expr: 'smile', x: 1300, scale: 1.1 }, { c: K.junAdult, pose: 'wave', x: 1530, scale: 1.1 }],
+};
+$('sets').innerHTML = Object.entries(C.SETS).map(([k, s]) =>
+  `<figure>${C.frame(k, setCast[k])}<figcaption><span class="tag ${s.period === 'adult' ? 'ad' : 'hs'}">${s.period === 'adult' ? 'Adult' : 'High school'}</span> ${s.label}</figcaption></figure>`).join('');
+
+// 07 framing: same classroom scene in 16:9 and 9:16
+const zones16 = `<rect x="0" y="0" width="1920" height="1080" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-dasharray="14 10" transform="translate(96 54) scale(.9)"/>`;
+const scene16 = [{ c: K.minaTeen, pose: 'wave', x: 780 }, { c: K.junTeen, pose: 'heart', expr: 'shy', x: 1140 }];
+const scene9 = [{ c: K.minaTeen, pose: 'wave', x: 850, scale: 1.0, y: 900 }, { c: K.junTeen, pose: 'heart', expr: 'shy', x: 1080, scale: 1.0, y: 915 }];
+const zones9 = `<rect x="656" y="0" width="607.5" height="150" fill="#2A2333" opacity=".18"/><rect x="656" y="940" width="607.5" height="140" fill="#2A2333" opacity=".28"/><rect x="1195" y="420" width="68" height="460" fill="#2A2333" opacity=".22"/>` +
+  `<text x="960" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">caption zone</text><text x="900" y="1025" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="sans-serif">platform UI</text>`;
+$('frames').innerHTML = `<figure style="margin:0">${C.frame('classroom', scene16, '16:9', 0, zones16)}<figcaption class="note">16:9 · long-form · two-shot, feet visible, 10% title-safe margin</figcaption></figure>` +
+  `<figure style="margin:0">${C.frame('classroom', scene9, '9:16', 656, zones9)}<figcaption class="note">9:16 · Shorts · centre crop, actors closer</figcaption></figure>`;
+
+// 08 transition
+const T1 = C.frame('rooftop', [{ c: K.minaTeen, pose: 'heart', x: 960, scale: 1.25 }]);
+const mid = `<svg viewBox="0 0 1920 1080"><defs><linearGradient id="mix" x1="0" x2="1"><stop offset="0" stop-color="#FFC09A"/><stop offset="1" stop-color="#5F6690"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#mix)"/>` +
+  C.placeAll([{ c: K.minaTeen, pose: 'heart', x: 960, scale: 1.25, opacity: .35 }, { c: K.minaAdult, pose: 'heart', expr: 'smile', x: 960, scale: 1.25 * 560 / 650 * 1.08, opacity: .8 }]) +
+  `<text x="960" y="120" text-anchor="middle" font-size="64" font-weight="800" fill="#fff" font-family="sans-serif" letter-spacing="8">13 YEARS LATER</text></svg>`;
+const T3 = C.frame('street', [{ c: K.minaAdult, pose: 'heart', expr: 'smile', x: 960, scale: 1.25 * 560 / 650 * 1.08 }]);
+$('transition').innerHTML = `<figure>${T1}<figcaption>A · teen holds the beat (warm)</figcaption></figure><figure>${mid}<figcaption>B · 18-frame pose-match dissolve + chapter card</figcaption></figure><figure>${T3}<figcaption>C · adult lands on the same spot (cool)</figcaption></figure>`;
+</script>
+</body>
+</html>
