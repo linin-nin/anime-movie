@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHAPTERS v2 — Golden Hour style sheet</title>
+<style>
+  @font-face { font-family: Caveat; src: url(fonts/caveat-latin.woff2) format('woff2'); }
+  :root { --ink:#3A2233; --paper:#F6EBE3; --card:#FFF8F2; --muted:#8A6F7E; --line:#EAD8CC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Nunito","Segoe UI",system-ui,sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:44px 32px 80px; }
+  h1 { font-size:54px; margin:0; letter-spacing:.03em; line-height:1; }
+  h1 span { font-family:Caveat,cursive; font-weight:500; color:#D0705A; font-size:58px; letter-spacing:0; }
+  h2 { font-size:25px; margin:52px 0 6px; }
+  h2 small { display:block; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .lead { font-size:18px; max-width:820px; color:#5A4252; }
+  .note { color:var(--muted); font-size:14px; max-width:900px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; }
+  .rules { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:20px; }
+  .rules .card { padding:14px; font-size:13.5px; color:#5A4252; } .rules b { display:block; font-size:14.5px; color:var(--ink); }
+  .cast { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .cast figure { margin:0; text-align:center; } .cast svg { width:100%; height:auto; display:block; }
+  .cast figcaption { font-size:13px; color:var(--muted); font-weight:700; padding:6px 0 10px; }
+  .exprs { display:grid; grid-template-columns:repeat(9,1fr); gap:6px; }
+  .exprs figure, .poses figure { margin:0; text-align:center; font-size:12px; color:var(--muted); font-weight:700; }
+  .exprs svg, .poses svg { width:100%; height:auto; display:block; }
+  .poses { display:grid; grid-template-columns:repeat(9,1fr); gap:6px; }
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .shot svg { width:100%; height:auto; display:block; border-radius:12px; }
+  .shot figure { margin:0; } .shot figcaption { font-size:13px; color:var(--muted); font-weight:700; margin-top:6px; }
+  .tag { display:inline-block; padding:1px 9px; border-radius:99px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:#F7D9C9; color:#A0503A; }
+  .tag.ad { background:#DDD8EE; color:#4A3F86; }
+  .vert { display:grid; grid-template-columns: 1fr 1fr 1.9fr; gap:14px; align-items:start; }
+  .layers { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .layers .card { padding:12px; font-size:13px; color:#5A4252; } .layers b { display:block; color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Style bible · v2</span>
+  <h1>CHAPTERS <span>golden hour</span></h1>
+  <p class="lead">An indie-anime "music video" look for life stories told in two chapters. It has natural full-body characters, anime eyes, thin coloured line art and soft cel shading. A warm rim light and a hazy film finish sit on top. The sets are painterly but sparse, so the characters always carry the shot.</p>
+  <div class="rules">
+    <div class="card"><b>1 · Natural bodies</b>Teens are about 7 heads tall, adults about 7.5. Show them head to toe or as medium shots.</div>
+    <div class="card"><b>2 · Coloured line</b>Each part is outlined in a darker, warmer version of its own fill. There's no black outline.</div>
+    <div class="card"><b>3 · One light</b>Each scene has one light direction. Every part gets a cel shadow on the far side and a warm rim on the near side.</div>
+    <div class="card"><b>4 · The haze</b>The finish is a soft grade, gentle bloom, slight colour fringing, grain and a vignette. It's the same on every shot.</div>
+    <div class="card"><b>5 · Quiet sets</b>Sets use big light shapes and few objects. The light tells the mood: sunrise, sunset, monitor glow or a lamp.</div>
+  </div>
+
+  <h2><small>01 · Cast</small>Mina &amp; Jun, then and now</h2>
+  <p class="note">Hair is built from layered pointed locks with a messy silhouette. Eyes are almond-shaped, with a thick upper lash line, a two-tone iris and two highlights. Blush is drawn as hatching. Each character keeps an identity item across both chapters: Mina's yellow star clip, and Jun's teal wristband, which becomes a teal watch.</p>
+  <div class="card cast" id="cast"></div>
+
+  <h2><small>02 · Faces</small>Nine expressions</h2>
+  <div class="card exprs" id="ex1" style="padding:6px"></div>
+  <div class="card exprs" id="ex2" style="padding:6px;margin-top:6px"></div>
+
+  <h2><small>03 · Acting</small>Quiet, natural poses</h2>
+  <p class="note">These characters act small. They put their hands in pockets, hug books, rub the back of their neck, hold a phone to their ear or slump. Sell the feeling with the head tilt and eyes, not big gestures.</p>
+  <div class="card poses" id="poses" style="padding:6px"></div>
+
+  <h2><small>04 · Sets &amp; light</small>Two chapters, six lights</h2>
+  <p class="note">High school sets are lit by sunrise, afternoon windows and rooftop sunsets, in peach, apricot and rose. Adult sets use monitor blue, dusk violet and lamp amber, with warmth surviving in small pools.</p>
+  <div class="g3 shot" id="sets"></div>
+
+  <h2><small>05 · Shots</small>Wide → medium → close</h2>
+  <p class="note">The same set and lighting, pushed in with the camera. Use close shots for feelings and wide shots for loneliness. Handwritten lyrics or inner thoughts sit in the empty part of the frame like journal entries.</p>
+  <div class="g3 shot" id="shots"></div>
+
+  <h2><small>06 · Formats</small>9:16 Shorts + 16:9 film</h2>
+  <div class="vert shot" id="vert"></div>
+
+  <h2><small>07 · Chapter transition</small>Same pose, thirteen years later</h2>
+  <div class="g3 shot" id="trans"></div>
+
+  <h2><small>08 · Finish recipe</small>How the haze is built</h2>
+  <div class="layers">
+    <div class="card"><b>Grade</b>A two-colour gradient (per set) in soft-light at 22% opacity.</div>
+    <div class="card"><b>Bloom</b>A blurred copy of the highlights, screened back on top.</div>
+    <div class="card"><b>Fringe</b>The red and blue channels are shifted ±2px for a lens or VHS edge.</div>
+    <div class="card"><b>Grain + vignette</b>Mono fractal noise in overlay at 13%, plus a radial plum vignette.</div>
+  </div>
+</main>
+<script src="golden.js"></script>
+<script>
+const G = window.Golden, K = G.CAST, $ = (i) => document.getElementById(i);
+$('cast').innerHTML = [['minaTeen', 'Mina · 16', 'stand', 'smile'], ['junTeen', 'Jun · 16', 'pockets', 'neutral'], ['minaAdult', 'Mina · 29', 'stand', 'smile'], ['junAdult', 'Jun · 29', 'stand', 'tired']]
+  .map(([k, n, p, e]) => `<figure>${G.card(K[k], { pose: p, expr: e }, '-170 -790 340 820')}<figcaption>${n}</figcaption></figure>`).join('');
+const EX = ['neutral', 'smile', 'happy', 'sad', 'nervous', 'surprised', 'tired', 'determined', 'shy'];
+$('ex1').innerHTML = EX.map((e) => `<figure>${G.headCard(K.minaTeen, e)}${e}</figure>`).join('');
+$('ex2').innerHTML = EX.map((e) => `<figure>${G.headCard(K.junAdult, e)}${e}</figure>`).join('');
+const PZ = [['stand', 'minaTeen'], ['pockets', 'junTeen'], ['books', 'minaTeen'], ['neck', 'junTeen'], ['phone', 'minaTeen'], ['wave', 'junAdult'], ['reach', 'minaAdult'], ['cheer', 'junTeen'], ['slump', 'junAdult']];
+$('poses').innerHTML = PZ.map(([p, k]) => `<figure>${G.card(K[k], { pose: p }, '-190 -800 380 830')}${p}</figure>`).join('');
+const SC = {
+  bedroom: [{ c: K.minaTeen, pose: 'phone', x: 900 }],
+  hallway: [{ c: K.junTeen, pose: 'pockets', x: 960, look: -0.2 }],
+  rooftop: [{ c: K.minaTeen, pose: 'books', x: 860 }, { c: K.junTeen, pose: 'neck', x: 1110 }],
+  office: [{ c: K.junAdult, pose: 'slump', x: 1000 }],
+  apartment: [{ c: K.minaAdult, pose: 'stand', expr: 'smile', x: 800, look: 0.3 }, { c: K.junAdult, pose: 'wave', x: 1050 }],
+  street: [{ c: K.minaAdult, pose: 'slump', expr: 'tired', x: 900 }],
+};
+$('sets').innerHTML = Object.entries(SC).map(([k, c]) => `<figure>${G.frame(k, c)}<figcaption><span class="tag ${G.SETS[k].period === 'Adult' ? 'ad' : ''}">${G.SETS[k].period}</span> ${G.SETS[k].label}</figcaption></figure>`).join('');
+const roof = SC.rooftop;
+$('shots').innerHTML =
+  `<figure>${G.frame('rooftop', roof, '16:9', 0, '', { zoom: 1, cx: 960, cy: 540 })}<figcaption>Wide · place and distance</figcaption></figure>` +
+  `<figure>${G.frame('rooftop', roof, '16:9', 0, G.note(['you never said it,', 'but I heard it anyway'], 1150, 250, { size: 30 }), { zoom: 2.3, cx: 990, cy: 410 })}<figcaption>Medium two-shot · with a handwritten lyric</figcaption></figure>` +
+  `<figure>${G.frame('rooftop', roof.map((p, i) => i ? { ...p, expr: 'surprised', gaze: -1 } : p), '16:9', 0, '', { zoom: 5.2, cx: 1100, cy: 345 })}<figcaption>Close-up · the feeling</figcaption></figure>`;
+$('vert').innerHTML =
+  `<figure>${G.frame('bedroom', [{ c: K.minaTeen, pose: 'phone', x: 1000 }], '9:16', 700, G.note(['what do I even', 'say to him?'], 735, 170, { size: 44, rot: -5 }))}<figcaption>9:16 · bedroom, sunrise</figcaption></figure>` +
+  `<figure>${G.frame('street', [{ c: K.minaAdult, pose: 'slump', expr: 'tired', x: 910 }], '9:16', 610)}<figcaption>9:16 · street, dusk</figcaption></figure>` +
+  `<figure>${G.frame('hallway', [{ c: K.junTeen, pose: 'pockets', x: 960, look: -0.2, expr: 'sad' }], '16:9', 0, G.note(['everyone else', 'already knew where', 'they were going'], 140, 820, { size: 58, rot: -3 }))}<figcaption>16:9 · hallway, alone</figcaption></figure>`;
+$('trans').innerHTML =
+  `<figure>${G.frame('rooftop', [{ c: K.minaTeen, pose: 'books', expr: 'shy', x: 960 }], '16:9', 0, '', { zoom: 1.45, cx: 960, cy: 525 })}<figcaption>A · 16, rooftop, sunset</figcaption></figure>` +
+  `<figure>${G.frame('street', [{ c: K.minaTeen, pose: 'stand', expr: 'neutral', x: 960, opacity: 0.55 }, { c: K.minaAdult, pose: 'stand', expr: 'neutral', x: 960, opacity: 0.6 }], '16:9', 0, G.note(['thirteen years later'], 1300, 300, { size: 64, rot: -4, anchor: 'middle' }), { zoom: 1.45, cx: 960, cy: 525 })}<figcaption>B · pose-match dissolve + handwritten card</figcaption></figure>` +
+  `<figure>${G.frame('street', [{ c: K.minaAdult, pose: 'stand', expr: 'smile', x: 960, look: 0.2 }], '16:9', 0, '', { zoom: 1.45, cx: 960, cy: 525 })}<figcaption>C · 29, street, dusk</figcaption></figure>`;
+</script>
+</body>
+</html>

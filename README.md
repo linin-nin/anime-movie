@@ -1,4 +1,4 @@
-# anime-movie — CHAPTERS animation style
+# anime-movie — CHAPTERS animation style (v1 flat · v2 golden hour)
 
 An original flat 2D, full-body character style for animated life stories in two
 chapters, **High School** and **Adult**, for both 9:16 Shorts and 16:9 long-form.
@@ -10,6 +10,8 @@ chapters, **High School** and **Adult**, for both 9:16 Shorts and 16:9 long-form
 | `style/style-sheet.html` | The visual style sheet (open in a browser) |
 | `style/chapters.js` | SVG character + set builder (cast, poses, expressions, 6 sets, 16:9/9:16 framing) |
 | `scripts/export-renders.js` | Renders the sheet and sample frames into `renders/` |
+| `docs/STYLE_GUIDE_V2_GOLDEN_HOUR.md` | **v2 "Golden Hour"**: indie-anime music-video look (anime faces, coloured line, rim light, film haze, handwritten lyrics) |
+| `style/golden.js` · `style/golden-sheet.html` | v2 builder and visual sheet |
 | `renders/` | `style-sheet.png` and sample frames (PNG + SVG) |
 
 ```js
